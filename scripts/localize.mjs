@@ -11,7 +11,7 @@ export const root = fileURLToPath(new URL('../', import.meta.url));
 export const metadata = {
   ru: {
     title: 'Разработка сайтов под ключ | PopovWeb, Федор Попов',
-    description: 'Создаю сайты для бизнеса: структура, дизайн и разработка на Framer, WordPress или с нуля. Лендинги, сайты компаний и интернет-магазины. SEO и Яндекс Директ.',
+    description: 'Создаю сайты для бизнеса: структура, дизайн и разработка на Framer, WordPress или с нуля. Лендинги, сайты компаний и интернет-магазины. SEO.',
     imageAlt: 'PopovWeb. Дизайн и разработка сайтов. Федор Попов.',
   },
   en: {
