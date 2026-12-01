@@ -20,7 +20,6 @@ if (section) {
   const rows = [...section.querySelectorAll('[data-doc-row]')];
   const typedLines = [...section.querySelectorAll('[data-type-line]')];
   const wirePieces = [...section.querySelectorAll('[data-wire-piece]')];
-  const docComplete = [...section.querySelectorAll('.journey-doc-saved,.journey-paper-end')];
   const links = [...section.querySelectorAll('.journey-connector path')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = matchMedia('(min-width: 1000px) and (min-height: 720px)');
@@ -79,11 +78,11 @@ if (section) {
     rows.forEach((row, i) => {
       const progress = elapsed < 0 ? 0 : clamp((elapsed - i * 90) / 230);
       row.style.opacity = String(clamp(progress * 4));
-      const fullText = typedLines[i].dataset[lang];
-      const text = fullText.slice(0, Math.ceil(fullText.length * progress));
-      if (typedLines[i].textContent !== text) typedLines[i].textContent = text;
+      const line = typedLines[i];
+      const fullText = line.dataset[lang];
+      const text = JSON.stringify(fullText.slice(0, Math.ceil(fullText.length * progress)));
+      if (line.style.getPropertyValue('--typed-copy') !== text) line.style.setProperty('--typed-copy', text);
     });
-    docComplete.forEach(element => { element.style.opacity = String(clamp((elapsed - 410) / 90)); });
     if (elapsed >= 0 && elapsed < 500 && current < .39 && !reduced.matches) typingFrame = requestAnimationFrame(typeBrief);
   }
 
