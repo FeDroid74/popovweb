@@ -204,8 +204,7 @@
 .journey-paper-intro { margin-top: 5px; color: #555e68; font-size: 12px; }
 /* Extra page height goes between sections so the last line stays near the bottom margin. */
 .journey-doc-row { margin-top: auto; padding-top: var(--document-row-gap); translate: 0 -8px; }
-.journey-doc-row h4 { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 14px; font-weight: 600; line-height: 1.35; }
-.journey-doc-row h4>span:first-child { color: var(--document-blue); font-size: 11px; }
+.journey-doc-row h4 { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.35; }
 /* The full copy sets the paper height while the animated text is drawn over it. */
 .journey-doc-row p { position: relative; margin-top: 6px; color: transparent; font-size: 13px; line-height: 1.45; }
 .journey-doc-row p::after { position: absolute; inset: 0; content: var(--typed-copy); color: #394048; }
