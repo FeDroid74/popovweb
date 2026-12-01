@@ -5,6 +5,7 @@ if (section) {
   const pin = section.querySelector('.journey-pin');
   const stage = section.querySelector('.journey-stage');
   const call = section.querySelector('.journey-call');
+  const callQuote = call.querySelector('.journey-call-quote p');
   const documentWindow = section.querySelector('.journey-document');
   const website = section.querySelector('.journey-web');
   const designPieces = [...section.querySelector('.journey-designed-layer').children];
@@ -21,7 +22,8 @@ if (section) {
   const links = [...section.querySelectorAll('.journey-connector path')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = matchMedia('(min-width: 1000px) and (min-height: 720px)');
-  const mobile = matchMedia('(max-width: 999px) and (min-height: 560px)');
+  // Short viewports use the stage buttons so the pinned layout cannot shrink the call text.
+  const mobile = matchMedia('(max-width: 999px) and ((min-height: 700px) or ((min-width: 360px) and (min-height: 640px)))');
   const targets = [0, .33, .70, 1];
   const clamp = n => Math.max(0, Math.min(1, n));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -92,7 +94,8 @@ if (section) {
     next.disabled = index === 3;
     position.textContent = `${String(index + 1).padStart(2, '0')} / 04`;
     const title = buttons[index].querySelector('strong').textContent;
-    stage.setAttribute('aria-label', `${title}. ${buttons[index].querySelector('.journey-step-description').textContent}`);
+    const description = `${title}. ${buttons[index].querySelector('.journey-step-description').textContent}`;
+    stage.setAttribute('aria-label', index === 0 ? `${description} ${callQuote.textContent}` : description);
   }
 
   function updateControls() {
