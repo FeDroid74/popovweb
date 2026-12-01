@@ -123,7 +123,11 @@
   --document-chrome: #f7f8fa;
   --document-rule: #dce1e7;
   --document-blue: #365e97;
+  --document-row-gap: 17px;
+  display: flex;
+  flex-direction: column;
   width: min(360px,62%);
+  min-height: min(500px,84%);
   border: 1px solid #c8cdd4;
   border-radius: 12px;
   background: #e3e7ec;
@@ -187,6 +191,9 @@
 .journey-doc-toolbar strong, .journey-doc-toolbar em { color: #23272a; font-size: 13px; line-height: 1; }
 .journey-tool-divider { flex: 0 0 1px; height: 15px; background: var(--document-rule); }
 .journey-paper {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
   margin: 12px;
   padding: 23px 23px 21px;
   background: #fff;
@@ -195,11 +202,12 @@
 }
 .journey-paper h3 { font-size: 28px; font-weight: 600; letter-spacing: -.035em; line-height: 1.15; }
 .journey-paper-intro { margin-top: 5px; color: #555e68; font-size: 12px; }
-.journey-doc-row { margin-top: 17px; }
+/* Extra page height goes between sections so the last line stays near the bottom margin. */
+.journey-doc-row { margin-top: auto; padding-top: var(--document-row-gap); }
 .journey-doc-row h4 { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 14px; font-weight: 600; line-height: 1.35; }
 .journey-doc-row h4>span:first-child { color: var(--document-blue); font-size: 11px; }
 /* The full copy sets the paper height while the animated text is drawn over it. */
-.journey-doc-row p { position: relative; margin-top: 4px; color: transparent; font-size: 13px; line-height: 1.45; }
+.journey-doc-row p { position: relative; margin-top: 6px; color: transparent; font-size: 13px; line-height: 1.45; }
 .journey-doc-row p::after { position: absolute; inset: 0; content: var(--typed-copy); color: #394048; }
 .journey-doc-status {
   display: flex;
@@ -289,7 +297,7 @@
   .journey-wave { margin-block: 15px; }
   .journey-paper { padding: 19px 21px; }
   .journey-paper h3 { font-size: 26px; }
-  .journey-doc-row { margin-top: 14px; }
+  .journey-document { --document-row-gap: 14px; }
   .journey-web { height: 82%; }
   .journey-wire-layer,.journey-designed-layer { padding: 3%; }
   .journey-published { bottom: 7%; }
@@ -335,7 +343,8 @@
   .journey-wave { margin-block: 9px; gap: 2px; height: 18px; }
   .journey-wave i { width: 2px; }
   .journey-call-quote { --quote-radius: 12px; padding: 11px 10px; }
-  .journey-document { width: min(360px,calc(100% - 40px)); }
+  .journey-document { --document-row-gap: 11px; width: min(360px,calc(100% - 40px)); min-height: 81%; }
+  .is-scroll-story .journey-document { min-height: 380px; }
   .journey-doc-title { padding: 7px 11px; }
   .journey-doc-icon { width: 20px; height: 20px; }
   .journey-doc-tabs { min-height: 25px; }
@@ -343,9 +352,8 @@
   .journey-doc-status { padding-block: 5px; }
   .journey-paper { margin: 9px; padding: 15px 16px 16px; }
   .journey-paper h3 { font-size: 24px; }
-  .journey-doc-row { margin-top: 11px; }
   .journey-doc-row h4 { font-size: 13px; }
-  .journey-doc-row p { font-size: 12px; }
+  .journey-doc-row p { margin-top: 4px; font-size: 12px; }
   .journey-web { width: 96%; height: 68%; border-radius: 9px; }
   .journey-browserbar { height: 28px; padding: 0 9px; gap: 8px; font-size: 8px; }
   .journey-web-body { height: calc(100% - 28px); }
@@ -376,9 +384,9 @@
   .journey-call-quote { padding-inline: 8px; }
 }
 @media (max-width:600px) and (max-height:700px) {
-  .journey-document { width: min(360px,calc(100% - 32px)); }
+  .journey-document { --document-row-gap: 9px; width: min(360px,calc(100% - 32px)); }
+  .is-scroll-story .journey-document { min-height: min(380px,100%); }
   .journey-paper { margin: 7px; padding: 11px 13px 12px; }
-  .journey-doc-row { margin-top: 9px; }
 }
 @media (max-width:767px) { .work-process { padding-inline: 0; } }
 @media (prefers-reduced-motion:reduce) { .is-in-view .journey-object { will-change: auto; } .journey-controls button,.journey-steps button { transition: none; } .journey-wave i { animation: none !important; } }
