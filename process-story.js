@@ -6,6 +6,8 @@ if (section) {
   const stage = section.querySelector('.journey-stage');
   const call = section.querySelector('.journey-call');
   const callQuote = call.querySelector('.journey-call-quote');
+  const quoteText = callQuote.querySelector('p');
+  const quoteOutline = callQuote.querySelector('.journey-call-quote-shape path');
   const documentWindow = section.querySelector('.journey-document');
   const website = section.querySelector('.journey-web');
   const designPieces = [...section.querySelector('.journey-designed-layer').children];
@@ -97,7 +99,7 @@ if (section) {
     position.textContent = `${String(index + 1).padStart(2, '0')} / 04`;
     const title = buttons[index].querySelector('strong').textContent;
     const description = `${title}. ${buttons[index].querySelector('.journey-step-description').textContent}`;
-    stage.setAttribute('aria-label', index === 0 ? `${description} ${callQuote.textContent}` : description);
+    stage.setAttribute('aria-label', index === 0 ? `${description} ${quoteText.textContent}` : description);
   }
 
   function updateControls() {
@@ -226,7 +228,26 @@ if (section) {
   prev.addEventListener('click', event => go((requested ?? active) - 1, event.detail === 0));
   next.addEventListener('click', event => go((requested ?? active) + 1, event.detail === 0));
 
+  function drawQuoteOutline() {
+    const styles = getComputedStyle(callQuote);
+    const radius = parseFloat(styles.getPropertyValue('--quote-radius'));
+    const tail = parseFloat(styles.getPropertyValue('--call-tail'));
+    const right = callQuote.offsetWidth - .5;
+    const bottom = callQuote.offsetHeight - .5;
+    const center = callQuote.offsetHeight / 2;
+    const shoulder = tail * .8;
+    quoteOutline.setAttribute('d', [
+      `M ${radius} .5 H ${right - radius} Q ${right} .5 ${right} ${radius}`,
+      `V ${center - shoulder - 2} Q ${right} ${center - shoulder} ${right + 2} ${center - shoulder + 1}`,
+      `L ${right + tail - 1.5} ${center - 1.5} Q ${right + tail + .5} ${center} ${right + tail - 1.5} ${center + 1.5}`,
+      `L ${right + 2} ${center + shoulder - 1} Q ${right} ${center + shoulder} ${right} ${center + shoulder + 2}`,
+      `V ${bottom - radius} Q ${right} ${bottom} ${right - radius} ${bottom}`,
+      `H ${radius} Q .5 ${bottom} .5 ${bottom - radius} V ${radius} Q .5 .5 ${radius} .5 Z`
+    ].join(' '));
+  }
+
   function measure() {
+    drawQuoteOutline();
     width = stage.clientWidth;
     height = stage.clientHeight;
     [call, documentWindow, website].forEach(element => sizes.set(element, { width: element.offsetWidth, height: element.offsetHeight }));
@@ -268,7 +289,9 @@ if (section) {
   mobile.addEventListener('change', configure);
   reduced.addEventListener('change', configure);
   root.addEventListener('popovweb:language', translate);
-  new ResizeObserver(measure).observe(stage);
+  const layoutObserver = new ResizeObserver(measure);
+  layoutObserver.observe(stage);
+  layoutObserver.observe(callQuote);
   new IntersectionObserver(([entry]) => section.classList.toggle('is-in-view', entry.isIntersecting)).observe(pin);
   translate();
   configure();

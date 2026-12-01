@@ -92,40 +92,33 @@
 .journey-call-actions svg { width: 16px; height: 16px; stroke-width: 1.5; }
 .journey-call-actions .journey-hangup { background: #d94b42; }
 .journey-call-quote {
-  --quote-edge: color-mix(in srgb, var(--card) 80%, var(--text));
+  --quote-fill: #242523;
+  --quote-radius: 14px;
   position: relative;
   grid-column: 1;
   grid-row: 1;
   justify-self: end;
   width: min(290px, calc(100% - var(--call-quote-gap)));
   margin: 0 var(--call-quote-gap) 0 0;
-  padding: 14px 16px;
-  border: 1px solid var(--quote-edge);
-  border-radius: 14px;
-  background: var(--card);
-  color: var(--text);
-  box-shadow: 0 12px 26px -14px #0007;
+  padding: 15px 17px;
+  color: #f5f5f2;
 }
-@supports (backdrop-filter: blur(1px)) {
-  .journey-call-quote {
-    background: color-mix(in srgb, var(--card) 90%, transparent);
-    backdrop-filter: blur(12px);
-  }
+.journey-call-quote:not(:has(path[d])) {
+  border-radius: var(--quote-radius);
+  background: var(--quote-fill);
 }
-.journey-call-quote::before,
-.journey-call-quote::after {
+.journey-call-quote-shape {
   position: absolute;
-  top: 50%;
-  left: calc(100% - 1px);
-  width: calc(var(--call-tail) + 2px);
-  height: 17px;
-  transform: translateY(-50%);
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
-  content: "";
-  background: var(--quote-edge);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: var(--quote-fill);
+  stroke: #484a44;
+  filter: drop-shadow(0 9px 11px #0004);
 }
-.journey-call-quote::after { width: var(--call-tail); height: 14px; background: var(--card); }
-.journey-call-quote p { margin: 0; font-size: 16px; line-height: 1.38; text-wrap: pretty; overflow-wrap: break-word; }
+.journey-call-quote p { position: relative; margin: 0; font-size: 16px; line-height: 1.38; text-wrap: pretty; overflow-wrap: break-word; }
 .journey-document { width: min(360px,62%); height: min(500px,84%); border: 1px solid #00000018; border-radius: 12px; background: #e8e9e5; color: #282b28; box-shadow: 0 30px 50px -28px #0009; overflow: hidden; opacity: 0; visibility: hidden; z-index: 4; }
 .journey-doc-title { padding: 13px 16px; display: flex; align-items: center; gap: 8px; font-size: 11px; background: #f9faf7; }
 .journey-doc-title>svg { color: #38639a; width: 17px; height: 17px; }
@@ -270,7 +263,7 @@
   .journey-call-actions>span { width: 28px; height: 28px; }
   .journey-wave { margin-block: 9px; gap: 2px; height: 18px; }
   .journey-wave i { width: 2px; }
-  .journey-call-quote { padding: 10px 9px; border-radius: 12px; }
+  .journey-call-quote { --quote-radius: 12px; padding: 11px 10px; }
   .journey-document { width: 86%; height: 81%; }
   .journey-doc-title { padding: 11px 12px; font-size: 9px; }
   .journey-doc-toolbar { gap: 10px; height: 29px; }
@@ -307,7 +300,7 @@
 }
 @media (max-width:359px) {
   .journey-call { --call-panel: 53%; --call-avatar: 60px; }
-  .journey-call-quote { padding-inline: 7px; }
+  .journey-call-quote { padding-inline: 8px; }
 }
 @media (max-width:767px) { .work-process { padding-inline: 0; } }
 @media (prefers-reduced-motion:reduce) { .is-in-view .journey-object { will-change: auto; } .journey-controls button,.journey-steps button { transition: none; } .journey-wave i { animation: none !important; } }
