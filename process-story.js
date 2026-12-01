@@ -10,7 +10,11 @@ if (section) {
   const quoteOutline = callQuote.querySelector('.journey-call-quote-shape path');
   const documentWindow = section.querySelector('.journey-document');
   const website = section.querySelector('.journey-web');
-  const designPieces = [...section.querySelector('.journey-designed-layer').children];
+  const wirePieces = [...website.querySelector('.journey-wire-layer').children];
+  const designedLayer = website.querySelector('.journey-designed-layer');
+  const designPhoto = designedLayer.querySelector('.journey-demo-photo');
+  const designPieces = wirePieces.map(piece => piece.cloneNode(true));
+  designedLayer.append(...designPieces);
   const published = section.querySelector('.journey-published');
   const buttons = [...section.querySelectorAll('[data-journey-step]')];
   const prev = section.querySelector('[data-journey-prev]');
@@ -19,7 +23,6 @@ if (section) {
   const bar = section.querySelector('.journey-progress i');
   const rows = [...section.querySelectorAll('[data-doc-row]')];
   const typedLines = [...section.querySelectorAll('[data-type-line]')];
-  const wirePieces = [...section.querySelectorAll('[data-wire-piece]')];
   const links = [...section.querySelectorAll('.journey-connector path')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = matchMedia('(min-width: 1000px) and (min-height: 720px)');
@@ -127,15 +130,19 @@ if (section) {
 
     // A short typing burst finishes even when the visitor stops scrolling.
     typeBrief(performance.now(), reduced.matches);
+    designPhoto.style.opacity = String(phase(.74, .82, p));
     wirePieces.forEach((piece, i) => {
       const reveal = phase(.43 + i * .035, .49 + i * .035, p);
-      const designStart = .74 + i * .027;
+      const designStart = .767 + i * .027;
       const resolve = phase(designStart, designStart + .08, p);
       piece.style.opacity = String(reveal * (1 - phase(designStart, designStart + .045, p)));
       piece.style.transform = `translateY(${(1 - reveal) * 10}px)`;
       designPieces[i].style.opacity = String(resolve);
       designPieces[i].style.transform = `translateY(${(1 - resolve) * 5}px)`;
     });
+    const webBounds = placement.get(website);
+    const badgeTop = Math.min(webBounds.cy + webBounds.halfHeight + 12, height - sizes.get(published).height - 2);
+    published.style.top = `${badgeTop}px`;
     published.style.opacity = String(finish);
     published.style.visibility = finish > 0 ? 'visible' : 'hidden';
     published.style.transform = `translate(-50%,${(1 - finish) * 13}px)`;
@@ -249,7 +256,7 @@ if (section) {
     drawQuoteOutline();
     width = stage.clientWidth;
     height = stage.clientHeight;
-    [call, documentWindow, website].forEach(element => sizes.set(element, { width: element.offsetWidth, height: element.offsetHeight }));
+    [call, documentWindow, website, published].forEach(element => sizes.set(element, { width: element.offsetWidth, height: element.offsetHeight }));
     section.querySelector('.journey-connector').setAttribute('viewBox', `0 0 ${width} ${height}`);
     if (scrollMode) schedule();
     else render(current);
