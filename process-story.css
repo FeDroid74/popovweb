@@ -203,7 +203,7 @@
 .journey-paper h3 { font-size: 28px; font-weight: 600; letter-spacing: -.035em; line-height: 1.15; }
 .journey-paper-intro { margin-top: 5px; color: #555e68; font-size: 12px; }
 /* Extra page height goes between sections so the last line stays near the bottom margin. */
-.journey-doc-row { margin-top: auto; padding-top: var(--document-row-gap); }
+.journey-doc-row { margin-top: auto; padding-top: var(--document-row-gap); translate: 0 -8px; }
 .journey-doc-row h4 { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 14px; font-weight: 600; line-height: 1.35; }
 .journey-doc-row h4>span:first-child { color: var(--document-blue); font-size: 11px; }
 /* The full copy sets the paper height while the animated text is drawn over it. */
@@ -352,6 +352,7 @@
   .journey-doc-status { padding-block: 5px; }
   .journey-paper { margin: 9px; padding: 15px 16px 16px; }
   .journey-paper h3 { font-size: 24px; }
+  .journey-doc-row { translate: 0 -4px; }
   .journey-doc-row h4 { font-size: 13px; }
   .journey-doc-row p { margin-top: 4px; font-size: 12px; }
   .journey-web { width: 96%; height: 68%; border-radius: 9px; }
