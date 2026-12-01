@@ -5,7 +5,7 @@ if (section) {
   const pin = section.querySelector('.journey-pin');
   const stage = section.querySelector('.journey-stage');
   const call = section.querySelector('.journey-call');
-  const callQuote = call.querySelector('.journey-call-quote p');
+  const callQuote = call.querySelector('.journey-call-quote');
   const documentWindow = section.querySelector('.journey-document');
   const website = section.querySelector('.journey-web');
   const designPieces = [...section.querySelector('.journey-designed-layer').children];
@@ -25,6 +25,7 @@ if (section) {
   // Short viewports use the stage buttons so the pinned layout cannot shrink the call text.
   const mobile = matchMedia('(max-width: 999px) and ((min-height: 700px) or ((min-width: 360px) and (min-height: 640px)))');
   const targets = [0, .33, .70, 1];
+  const briefStepStart = .22;
   const clamp = n => Math.max(0, Math.min(1, n));
   const lerp = (a, b, t) => a + (b - a) * t;
   const ease = t => t * t * (3 - 2 * t);
@@ -52,12 +53,13 @@ if (section) {
     const rotatedWidth = Math.abs(Math.cos(radians)) * size.width + Math.abs(Math.sin(radians)) * size.height;
     const rotatedHeight = Math.abs(Math.sin(radians)) * size.width + Math.abs(Math.cos(radians)) * size.height;
     const compactScene = scrollMode && mobile.matches;
+    const insetInline = element === call && width < 520 ? 8 : 16;
     const insetTop = compactScene ? 14 : 42;
     const insetBottom = compactScene ? 32 : 58;
-    scale = Math.max(0, Math.min(scale, (width - 32) / rotatedWidth, (height - insetTop - insetBottom) / rotatedHeight));
+    scale = Math.max(0, Math.min(scale, (width - 2 * insetInline) / rotatedWidth, (height - insetTop - insetBottom) / rotatedHeight));
     const halfWidth = rotatedWidth * scale / 2;
     const halfHeight = rotatedHeight * scale / 2;
-    const cx = Math.max(16 + halfWidth, Math.min(width - 16 - halfWidth, width * (.5 + x)));
+    const cx = Math.max(insetInline + halfWidth, Math.min(width - insetInline - halfWidth, width * (.5 + x)));
     const cy = Math.max(insetTop + halfHeight, Math.min(height - insetBottom - halfHeight, height * (.48 + y)));
     placement.set(element, { cx, cy, halfWidth, halfHeight });
     element.style.transform = `translate(-50%,-50%) translate3d(${cx - width * .5}px,${cy - height * .48}px,0) scale(${scale}) rotate(${rotation}deg)`;
@@ -116,6 +118,9 @@ if (section) {
     const finish = phase(.92, .98, p);
 
     object(call, lerp(-.015, -.30, briefArrives) - callLeaves * .08, lerp(0, compact ? -.04 : -.015, briefArrives), lerp(1, compact ? .53 : .73, briefArrives), lerp(-2, -5, briefArrives), 1 - callLeaves);
+    const quoteOpacity = requested > 0 ? 0 : 1 - phase(.12, briefStepStart, p);
+    callQuote.style.opacity = String(quoteOpacity);
+    callQuote.style.visibility = quoteOpacity > 0 ? 'visible' : 'hidden';
     object(documentWindow, lerp(.36, compact ? .02 : .18, briefArrives) - wireArrives * (compact ? .29 : .47) - briefLeaves * .12, .015, lerp(compact ? .92 : .97, compact ? .55 : .70, wireArrives), lerp(3, -4, wireArrives), phase(.15, .25, p) * (1 - briefLeaves));
     object(website, lerp(.30, compact ? .16 : .19, wireArrives) * (1 - wireExpands), lerp(.02, -.012, wireExpands), lerp(compact ? .58 : .60, 1, wireExpands), lerp(3, 0, wireExpands), phase(.40, .49, p));
 
@@ -149,7 +154,7 @@ if (section) {
     });
     stage.classList.toggle('is-call-visible', p < .43);
     bar.style.transform = `scaleX(${.03 + p * .97})`;
-    selectCopy(p < .22 ? 0 : p < .46 ? 1 : p < .76 ? 2 : 3);
+    selectCopy(p < briefStepStart ? 0 : p < .46 ? 1 : p < .76 ? 2 : 3);
     updateControls();
   }
 
@@ -250,7 +255,7 @@ if (section) {
     next.setAttribute('aria-label', lang === 'ru' ? 'Следующий этап' : 'Next stage');
     active = -1;
     measure();
-    selectCopy(current < .22 ? 0 : current < .46 ? 1 : current < .76 ? 2 : 3);
+    selectCopy(current < briefStepStart ? 0 : current < .46 ? 1 : current < .76 ? 2 : 3);
   }
 
   window.addEventListener('scroll', schedule, { passive: true });

@@ -34,7 +34,7 @@
   --call-avatar: 90px;
   --call-tail: 13px;
   --call-quote-gap: calc(var(--call-tail) + 5px);
-  width: min(500px, calc(100% - 44px));
+  width: min(550px, calc(100% - 44px));
   z-index: 3;
   transform: translate(-50%,-50%) rotate(-3deg);
 }
@@ -97,7 +97,7 @@
   grid-column: 1;
   grid-row: 1;
   justify-self: end;
-  width: min(248px, calc(100% - var(--call-quote-gap)));
+  width: min(290px, calc(100% - var(--call-quote-gap)));
   margin: 0 var(--call-quote-gap) 0 0;
   padding: 14px 16px;
   border: 1px solid var(--quote-edge);
@@ -217,7 +217,7 @@
   .journey-step-copy strong { font-size: 14px; }
   .journey-step-description { font-size: 12px; line-height: 1.5; }
   .journey-controls button { width: 40px; height: 40px; }
-  .journey-call { --call-panel: min(63%, 278px); --call-avatar: 74px; width: min(454px, calc(100% - 44px)); }
+  .journey-call { --call-panel: min(63%, 278px); --call-avatar: 74px; width: min(494px, calc(100% - 44px)); }
   .journey-call-video { padding-block: 17px; }
   .journey-call-speaker { margin-top: 22px; }
   .journey-call-bottom strong { font-size: 19px; }
@@ -260,7 +260,7 @@
   .journey-controls button { width: 42px; height: 42px; }
   .journey-stage { height: 465px; }
   .journey-connector { display: none; }
-  .journey-call { --call-panel: min(57%, 280px); --call-avatar: 64px; --call-tail: 10px; }
+  .journey-call { --call-panel: min(54%, 280px); --call-avatar: 64px; --call-tail: 10px; width: min(520px, calc(100% - 28px)); }
   .journey-call-video { padding-block: 13px; }
   .journey-call-video::before { border-radius: 14px; }
   .journey-call-speaker { margin-top: 11px; }
@@ -270,7 +270,7 @@
   .journey-call-actions>span { width: 28px; height: 28px; }
   .journey-wave { margin-block: 9px; gap: 2px; height: 18px; }
   .journey-wave i { width: 2px; }
-  .journey-call-quote { padding: 10px; border-radius: 12px; }
+  .journey-call-quote { padding: 10px 9px; border-radius: 12px; }
   .journey-document { width: 86%; height: 81%; }
   .journey-doc-title { padding: 11px 12px; font-size: 9px; }
   .journey-doc-toolbar { gap: 10px; height: 29px; }
@@ -306,7 +306,7 @@
   .journey-progress { width: 40px; }
 }
 @media (max-width:359px) {
-  .journey-call { --call-panel: 55%; --call-avatar: 60px; }
+  .journey-call { --call-panel: 53%; --call-avatar: 60px; }
   .journey-call-quote { padding-inline: 7px; }
 }
 @media (max-width:767px) { .work-process { padding-inline: 0; } }
