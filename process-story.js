@@ -20,7 +20,6 @@ if (section) {
   const prev = section.querySelector('[data-journey-prev]');
   const next = section.querySelector('[data-journey-next]');
   const position = section.querySelector('.journey-position');
-  const bar = section.querySelector('.journey-progress i');
   const rows = [...section.querySelectorAll('[data-doc-row]')];
   const typedLines = [...section.querySelectorAll('[data-type-line]')];
   const links = [...section.querySelectorAll('.journey-connector path')];
@@ -161,7 +160,6 @@ if (section) {
       link.style.strokeDashoffset = String(1 - phase(start, start + .1, p));
     });
     stage.classList.toggle('is-call-visible', p < .43);
-    bar.style.transform = `scaleX(${.03 + p * .97})`;
     selectCopy(p < briefStepStart ? 0 : p < .46 ? 1 : p < .76 ? 2 : 3);
     updateControls();
   }
