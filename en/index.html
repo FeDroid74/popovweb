@@ -17,8 +17,8 @@
   <link rel="stylesheet" href="../main-page.css?v=pricing-note-6">
   <link rel="stylesheet" href="../cases.css?v=mobile-layout-2">
   <script type="module" src="../main-page.js?v=mobile-layout-2"></script>
-  <link rel="stylesheet" href="../process-story.css?v=mobile-layout-2">
-  <script type="module" src="../process-story.js?v=mobile-2"></script>
+  <link rel="stylesheet" href="../process-story.css?v=clean-stage">
+  <script type="module" src="../process-story.js?v=clean-stage"></script>
   <script type="module" src="../app.js?v=mobile-layout-2"></script>
   <link rel="stylesheet" href="../locale-transition.css">
   <script type="module" src="../locale-transition.js"></script>
@@ -163,43 +163,80 @@ try {
       <svg class="journey-connector" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"><path class="journey-link-call" d="M325 255C390 190 455 190 525 245" pathLength="1"></path><path class="journey-link-brief" d="M350 300C410 255 480 255 550 300" pathLength="1"></path></svg>
       <div class="journey-call journey-object">
         <div class="journey-call-video">
-          <img class="journey-avatar" src="../assets/fedor-call-avatar.png" alt="" width="250" height="250" loading="lazy" decoding="async">
           <span data-ru="Созвон по проекту" data-en="Project conversation" class="journey-call-label">Project conversation</span>
+          <div class="journey-call-speaker">
+            <img class="journey-avatar" src="../assets/fedor-call-avatar.png" alt="" width="250" height="250" loading="lazy" decoding="async">
+            <blockquote class="journey-call-quote">
+              <svg class="journey-call-quote-shape" aria-hidden="true" focusable="false"><path></path></svg>
+              <p data-ru="Расскажите о вашем бизнесе. Какую задачу должен решать сайт?" data-en="Tell me about your business. What should the website help you achieve?">Tell me about your business. What should the website help you achieve?</p>
+            </blockquote>
+          </div>
           <div class="journey-call-bottom"><div><strong data-ru="Федор Попов" data-en="Fedor Popov">Fedor Popov</strong><span data-ru="Веб-дизайнер и разработчик" data-en="Web designer and developer">Web designer and developer</span></div><div class="journey-wave" aria-hidden="true"><i style="--wave-height:8px"></i><i style="--wave-height:13px"></i><i style="--wave-height:22px"></i><i style="--wave-height:12px"></i><i style="--wave-height:18px"></i><i style="--wave-height:27px"></i><i style="--wave-height:15px"></i><i style="--wave-height:22px"></i><i style="--wave-height:12px"></i><i style="--wave-height:18px"></i><i style="--wave-height:24px"></i><i style="--wave-height:14px"></i><i style="--wave-height:8px"></i></div><div class="journey-call-actions" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"></path></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"></rect><path d="m15 10 6-3v10l-6-3"></path></svg></span><span class="journey-hangup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-4c6-5 12-5 18 0v4l-5-1v-3c-3-1-5-1-8 0v3z"></path></svg></span></div></div>
         </div>
-        <div class="journey-call-quote"><small data-ru="Федор" data-en="Fedor">Fedor</small><p data-ru="Расскажите о вашем бизнесе. Какую задачу должен решать сайт?" data-en="Tell me about your business. What should the website help you achieve?">Tell me about your business. What should the website help you achieve?</p></div>
       </div>
       <div class="journey-document journey-object" aria-hidden="true">
-        <div class="journey-doc-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h6"></path></svg><span data-ru="Бриф.docx" data-en="Brief.docx">Brief.docx</span><span class="journey-doc-saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg></span></div>
-        <div class="journey-doc-toolbar" aria-hidden="true"><strong>B</strong><em>I</em><span class="journey-tool-divider"></span><i></i><i></i><i></i><span class="journey-tool-divider"></span><small>100%</small></div>
+        <div class="journey-doc-title">
+          <span class="journey-doc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h6"></path></svg></span>
+          <span data-ru="Бриф.docx" data-en="Brief.docx">Brief.docx</span>
+        </div>
+        <div class="journey-doc-tabs">
+          <strong data-ru="Главная" data-en="Home">Home</strong>
+          <span data-ru="Вставка" data-en="Insert">Insert</span>
+          <span data-ru="Макет" data-en="Layout">Layout</span>
+        </div>
+        <div class="journey-doc-toolbar">
+          <span class="journey-doc-field">Times New Roman</span>
+          <span class="journey-doc-field">12</span>
+          <span class="journey-tool-divider"></span>
+          <strong>B</strong><em>I</em>
+          <span class="journey-tool-divider"></span>
+          <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h12M3 18h18"></path></svg>
+        </div>
         <div class="journey-paper">
           <h3 data-ru="Бриф проекта" data-en="Project brief">Project brief</h3>
           <p data-ru="Основа будущего сайта" data-en="A foundation for your website" class="journey-paper-intro">A foundation for your website</p>
-          <div class="journey-doc-row" data-doc-row="0"><h4><span>01</span><span data-ru="Задача сайта" data-en="Website goal">Website goal</span></h4><p data-ru="Рассказать об услугах и получать заявки." data-en="Present services and receive enquiries." data-type-line="">Present services and receive enquiries.</p></div>
-          <div class="journey-doc-row" data-doc-row="1"><h4><span>02</span><span data-ru="Аудитория" data-en="Audience">Audience</span></h4><p data-ru="Клиенты, которым нужен ваш продукт." data-en="Customers who need your product." data-type-line="">Customers who need your product.</p></div>
-          <div class="journey-doc-row" data-doc-row="2"><h4><span>03</span><span data-ru="Что нужно на сайте" data-en="Website content">Website content</span></h4><p data-ru="Услуги, информация о компании и форма связи." data-en="Services, company information, and a contact form." data-type-line="">Services, company information, and a contact form.</p></div>
-          <div class="journey-paper-end"><span data-ru="Структура и содержание согласованы" data-en="Structure and content agreed">Structure and content agreed</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg></div>
+          <div class="journey-doc-row" data-doc-row="0"><h4 data-ru="1. Задача проекта" data-en="1. Project goal">1. Project goal</h4><p data-ru="Рассказать об услугах и получать заявки." data-en="Present services and receive enquiries." data-type-line="">Present services and receive enquiries.</p></div>
+          <div class="journey-doc-row" data-doc-row="1"><h4 data-ru="2. Аудитория" data-en="2. Audience">2. Audience</h4><p data-ru="Клиенты, которым нужен ваш продукт." data-en="Customers who need your product." data-type-line="">Customers who need your product.</p></div>
+          <div class="journey-doc-row" data-doc-row="2"><h4 data-ru="3. Что нужно на сайте" data-en="3. Website content">3. Website content</h4><p data-ru="Услуги, информация о компании и форма связи." data-en="Services, company information, and a contact form." data-type-line="">Services, company information, and a contact form.</p></div>
         </div>
+        <div class="journey-doc-status"><span data-ru="Страница 1 из 1" data-en="Page 1 of 1">Page 1 of 1</span><span>100%</span></div>
       </div>
       <div class="journey-web journey-object" aria-hidden="true">
-        <div class="journey-browserbar"><div class="journey-browser-dots"><i></i><i></i><i></i></div><div class="journey-address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M9 10V7a3 3 0 0 1 6 0v3"></path></svg><span data-ru="Макет сайта" data-en="Website layout">Website layout</span></div><span>↗</span></div>
+        <div class="journey-browserbar">
+          <div class="journey-browser-dots"><i></i><i></i><i></i></div>
+          <span data-ru="Макет сайта." data-en="Website layout.">Website layout.</span>
+        </div>
         <div class="journey-web-body">
-          <div class="journey-wire-layer">
-            <div class="journey-wire-nav" data-wire-piece=""><i></i><span></span><span></span><span></span></div>
-            <div class="journey-wire-hero" data-wire-piece=""><div><i></i><i></i><span></span><span></span><b></b></div><div class="journey-wire-image"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"></rect><circle cx="9" cy="9" r="2"></circle><path d="m3 18 6-5 3 2 4-5 5 7"></path></svg></div></div>
-            <div class="journey-wire-services" data-wire-piece=""><div><i></i><span></span><span></span></div><div><i></i><span></span><span></span></div><div><i></i><span></span><span></span></div></div>
-            <div class="journey-wire-footer" data-wire-piece=""><i></i><b></b></div>
+          <div class="journey-demo-layout journey-wire-layer">
+            <div class="journey-demo-nav">
+              <b class="journey-demo-logo" data-ru="Логотип" data-en="Logo">Logo</b>
+              <div class="journey-demo-links">
+                <span data-ru="Коллекции" data-en="Collections">Collections</span>
+                <span data-ru="Материалы" data-en="Materials">Materials</span>
+                <span data-ru="О студии" data-en="About">About</span>
+              </div>
+            </div>
+            <div class="journey-demo-hero">
+              <div>
+                <h3><span data-ru="Кухня под вашу" data-en="A kitchen built">A kitchen built</span><br><span data-ru="планировку" data-en="for your layout">for your layout</span></h3>
+                <p data-ru="Спроектируем кухню по размерам комнаты, подберём материалы и рассчитаем стоимость." data-en="We'll design around your room, help you choose materials, and estimate the cost.">We'll design around your room, help you choose materials, and estimate the cost.</p>
+                <span class="journey-demo-cta" data-ru="Получить расчёт" data-en="Get a quote">Get a quote</span>
+              </div>
+              <p class="journey-demo-note" data-ru="Одна фоновая фотография на весь экран" data-en="One photograph across the whole screen">One photograph across the whole screen</p>
+            </div>
+            <div class="journey-demo-steps">
+              <div><strong data-ru="Обмер" data-en="Measurement">Measurement</strong><small data-ru="Учтём ниши и выступы" data-en="Allow for alcoves and offsets">Allow for alcoves and offsets</small></div>
+              <div><strong data-ru="Проект" data-en="Design">Design</strong><small data-ru="Согласуем планировку" data-en="Agree on the layout">Agree on the layout</small></div>
+              <div><strong data-ru="Монтаж" data-en="Installation">Installation</strong><small data-ru="Проверим фасады и ящики" data-en="Check doors and drawers">Check doors and drawers</small></div>
+            </div>
           </div>
-          <div class="journey-designed-layer">
-            <div class="journey-demo-nav"><strong><span data-ru="Компания" data-en="Company">Company</span><i></i></strong><div><span data-ru="Услуги" data-en="Services">Services</span><span data-ru="О компании" data-en="About">About</span><span data-ru="Контакты" data-en="Contact">Contact</span></div></div>
-            <div class="journey-demo-hero"><div><small data-ru="Ваш бизнес" data-en="Your business">Your business</small><h3><span data-ru="Услуги для" data-en="Services for">Services for</span><br><span data-ru="ваших клиентов" data-en="your customers">your customers</span></h3><p data-ru="Расскажите о предложении и помогите посетителю сделать следующий шаг." data-en="Present your offer and help visitors take the next step.">Present your offer and help visitors take the next step.</p><span class="journey-demo-cta"><span data-ru="Обсудить задачу" data-en="Get in touch">Get in touch</span><span>↗</span></span></div><div class="journey-demo-art" aria-hidden="true"><span class="journey-art-disc"></span><span class="journey-art-sheet"></span><span class="journey-art-label">Aa</span><svg viewBox="0 0 120 120"><path d="M26 94 94 26M27 26h67v67"></path></svg></div></div>
-            <div class="journey-demo-services"><div><span>01</span><strong data-ru="Услуги" data-en="Services">Services</strong><small data-ru="Что вы предлагаете" data-en="What you offer">What you offer</small></div><div><span>02</span><strong data-ru="О компании" data-en="About">About</strong><small data-ru="Почему выбирают вас" data-en="Why choose you">Why choose you</small></div><div><span>03</span><strong data-ru="Контакты" data-en="Contact">Contact</strong><small data-ru="Как с вами связаться" data-en="How to reach you">How to reach you</small></div></div>
-            <div class="journey-demo-footer"><span data-ru="Есть вопрос? Обсудим." data-en="Have a question? Let’s talk.">Have a question? Let’s talk.</span><span>↗</span></div>
+          <div class="journey-demo-layout journey-designed-layer">
+            <div class="journey-demo-photo"><img src="../assets/journey-kitchen.webp?v=imagegen" alt="" width="1642" height="864" loading="lazy" decoding="async"></div>
           </div>
         </div>
       </div>
-      <div class="journey-published" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg><span data-ru="Сайт готов к запуску" data-en="Ready to launch">Ready to launch</span><span class="journey-published-separator"></span><small data-ru="Адаптив · SEO · Форма связи" data-en="Responsive · SEO · Contact form">Responsive · SEO · Contact form</small></div>
-      <div class="journey-stage-footer"><div class="journey-progress" aria-hidden="true"><i></i></div></div>
+      <div class="journey-published" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg><span data-ru="Готово к запуску" data-en="Ready to launch">Ready to launch</span></div>
     </div>
   </div>
 </section>

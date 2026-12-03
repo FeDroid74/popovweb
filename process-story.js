@@ -5,24 +5,30 @@ if (section) {
   const pin = section.querySelector('.journey-pin');
   const stage = section.querySelector('.journey-stage');
   const call = section.querySelector('.journey-call');
+  const callQuote = call.querySelector('.journey-call-quote');
+  const quoteText = callQuote.querySelector('p');
+  const quoteOutline = callQuote.querySelector('.journey-call-quote-shape path');
   const documentWindow = section.querySelector('.journey-document');
   const website = section.querySelector('.journey-web');
-  const designPieces = [...section.querySelector('.journey-designed-layer').children];
+  const wirePieces = [...website.querySelector('.journey-wire-layer').children];
+  const designedLayer = website.querySelector('.journey-designed-layer');
+  const designPhoto = designedLayer.querySelector('.journey-demo-photo');
+  const designPieces = wirePieces.map(piece => piece.cloneNode(true));
+  designedLayer.append(...designPieces);
   const published = section.querySelector('.journey-published');
   const buttons = [...section.querySelectorAll('[data-journey-step]')];
   const prev = section.querySelector('[data-journey-prev]');
   const next = section.querySelector('[data-journey-next]');
   const position = section.querySelector('.journey-position');
-  const bar = section.querySelector('.journey-progress i');
   const rows = [...section.querySelectorAll('[data-doc-row]')];
   const typedLines = [...section.querySelectorAll('[data-type-line]')];
-  const wirePieces = [...section.querySelectorAll('[data-wire-piece]')];
-  const docComplete = [...section.querySelectorAll('.journey-doc-saved,.journey-paper-end')];
   const links = [...section.querySelectorAll('.journey-connector path')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = matchMedia('(min-width: 1000px) and (min-height: 720px)');
-  const mobile = matchMedia('(max-width: 999px) and (min-height: 560px)');
+  // Short viewports use the stage buttons so the pinned layout cannot shrink the call text.
+  const mobile = matchMedia('(max-width: 999px) and ((min-height: 700px) or ((min-width: 360px) and (min-height: 640px)))');
   const targets = [0, .33, .70, 1];
+  const briefStepStart = .22;
   const clamp = n => Math.max(0, Math.min(1, n));
   const lerp = (a, b, t) => a + (b - a) * t;
   const ease = t => t * t * (3 - 2 * t);
@@ -50,12 +56,13 @@ if (section) {
     const rotatedWidth = Math.abs(Math.cos(radians)) * size.width + Math.abs(Math.sin(radians)) * size.height;
     const rotatedHeight = Math.abs(Math.sin(radians)) * size.width + Math.abs(Math.cos(radians)) * size.height;
     const compactScene = scrollMode && mobile.matches;
+    const insetInline = element === call && width < 520 ? 8 : 16;
     const insetTop = compactScene ? 14 : 42;
     const insetBottom = compactScene ? 32 : 58;
-    scale = Math.max(0, Math.min(scale, (width - 32) / rotatedWidth, (height - insetTop - insetBottom) / rotatedHeight));
+    scale = Math.max(0, Math.min(scale, (width - 2 * insetInline) / rotatedWidth, (height - insetTop - insetBottom) / rotatedHeight));
     const halfWidth = rotatedWidth * scale / 2;
     const halfHeight = rotatedHeight * scale / 2;
-    const cx = Math.max(16 + halfWidth, Math.min(width - 16 - halfWidth, width * (.5 + x)));
+    const cx = Math.max(insetInline + halfWidth, Math.min(width - insetInline - halfWidth, width * (.5 + x)));
     const cy = Math.max(insetTop + halfHeight, Math.min(height - insetBottom - halfHeight, height * (.48 + y)));
     placement.set(element, { cx, cy, halfWidth, halfHeight });
     element.style.transform = `translate(-50%,-50%) translate3d(${cx - width * .5}px,${cy - height * .48}px,0) scale(${scale}) rotate(${rotation}deg)`;
@@ -73,11 +80,11 @@ if (section) {
     rows.forEach((row, i) => {
       const progress = elapsed < 0 ? 0 : clamp((elapsed - i * 90) / 230);
       row.style.opacity = String(clamp(progress * 4));
-      const fullText = typedLines[i].dataset[lang];
-      const text = fullText.slice(0, Math.ceil(fullText.length * progress));
-      if (typedLines[i].textContent !== text) typedLines[i].textContent = text;
+      const line = typedLines[i];
+      const fullText = line.dataset[lang];
+      const text = JSON.stringify(fullText.slice(0, Math.ceil(fullText.length * progress)));
+      if (line.style.getPropertyValue('--typed-copy') !== text) line.style.setProperty('--typed-copy', text);
     });
-    docComplete.forEach(element => { element.style.opacity = String(clamp((elapsed - 410) / 90)); });
     if (elapsed >= 0 && elapsed < 500 && current < .39 && !reduced.matches) typingFrame = requestAnimationFrame(typeBrief);
   }
 
@@ -92,7 +99,8 @@ if (section) {
     next.disabled = index === 3;
     position.textContent = `${String(index + 1).padStart(2, '0')} / 04`;
     const title = buttons[index].querySelector('strong').textContent;
-    stage.setAttribute('aria-label', `${title}. ${buttons[index].querySelector('.journey-step-description').textContent}`);
+    const description = `${title}. ${buttons[index].querySelector('.journey-step-description').textContent}`;
+    stage.setAttribute('aria-label', index === 0 ? `${description} ${quoteText.textContent}` : description);
   }
 
   function updateControls() {
@@ -113,20 +121,27 @@ if (section) {
     const finish = phase(.92, .98, p);
 
     object(call, lerp(-.015, -.30, briefArrives) - callLeaves * .08, lerp(0, compact ? -.04 : -.015, briefArrives), lerp(1, compact ? .53 : .73, briefArrives), lerp(-2, -5, briefArrives), 1 - callLeaves);
+    const quoteOpacity = requested > 0 ? 0 : 1 - phase(.12, briefStepStart, p);
+    callQuote.style.opacity = String(quoteOpacity);
+    callQuote.style.visibility = quoteOpacity > 0 ? 'visible' : 'hidden';
     object(documentWindow, lerp(.36, compact ? .02 : .18, briefArrives) - wireArrives * (compact ? .29 : .47) - briefLeaves * .12, .015, lerp(compact ? .92 : .97, compact ? .55 : .70, wireArrives), lerp(3, -4, wireArrives), phase(.15, .25, p) * (1 - briefLeaves));
     object(website, lerp(.30, compact ? .16 : .19, wireArrives) * (1 - wireExpands), lerp(.02, -.012, wireExpands), lerp(compact ? .58 : .60, 1, wireExpands), lerp(3, 0, wireExpands), phase(.40, .49, p));
 
     // A short typing burst finishes even when the visitor stops scrolling.
     typeBrief(performance.now(), reduced.matches);
+    designPhoto.style.opacity = String(phase(.74, .82, p));
     wirePieces.forEach((piece, i) => {
       const reveal = phase(.43 + i * .035, .49 + i * .035, p);
-      const designStart = .74 + i * .027;
+      const designStart = .767 + i * .027;
       const resolve = phase(designStart, designStart + .08, p);
       piece.style.opacity = String(reveal * (1 - phase(designStart, designStart + .045, p)));
       piece.style.transform = `translateY(${(1 - reveal) * 10}px)`;
       designPieces[i].style.opacity = String(resolve);
       designPieces[i].style.transform = `translateY(${(1 - resolve) * 5}px)`;
     });
+    const webBounds = placement.get(website);
+    const badgeTop = Math.min(webBounds.cy + webBounds.halfHeight + 12, height - sizes.get(published).height - 2);
+    published.style.top = `${badgeTop}px`;
     published.style.opacity = String(finish);
     published.style.visibility = finish > 0 ? 'visible' : 'hidden';
     published.style.transform = `translate(-50%,${(1 - finish) * 13}px)`;
@@ -145,8 +160,7 @@ if (section) {
       link.style.strokeDashoffset = String(1 - phase(start, start + .1, p));
     });
     stage.classList.toggle('is-call-visible', p < .43);
-    bar.style.transform = `scaleX(${.03 + p * .97})`;
-    selectCopy(p < .22 ? 0 : p < .46 ? 1 : p < .76 ? 2 : 3);
+    selectCopy(p < briefStepStart ? 0 : p < .46 ? 1 : p < .76 ? 2 : 3);
     updateControls();
   }
 
@@ -218,10 +232,29 @@ if (section) {
   prev.addEventListener('click', event => go((requested ?? active) - 1, event.detail === 0));
   next.addEventListener('click', event => go((requested ?? active) + 1, event.detail === 0));
 
+  function drawQuoteOutline() {
+    const styles = getComputedStyle(callQuote);
+    const radius = parseFloat(styles.getPropertyValue('--quote-radius'));
+    const tail = parseFloat(styles.getPropertyValue('--call-tail'));
+    const right = callQuote.offsetWidth - .5;
+    const bottom = callQuote.offsetHeight - .5;
+    const center = callQuote.offsetHeight / 2;
+    const shoulder = tail * .8;
+    quoteOutline.setAttribute('d', [
+      `M ${radius} .5 H ${right - radius} Q ${right} .5 ${right} ${radius}`,
+      `V ${center - shoulder - 2} Q ${right} ${center - shoulder} ${right + 2} ${center - shoulder + 1}`,
+      `L ${right + tail - 1.5} ${center - 1.5} Q ${right + tail + .5} ${center} ${right + tail - 1.5} ${center + 1.5}`,
+      `L ${right + 2} ${center + shoulder - 1} Q ${right} ${center + shoulder} ${right} ${center + shoulder + 2}`,
+      `V ${bottom - radius} Q ${right} ${bottom} ${right - radius} ${bottom}`,
+      `H ${radius} Q .5 ${bottom} .5 ${bottom - radius} V ${radius} Q .5 .5 ${radius} .5 Z`
+    ].join(' '));
+  }
+
   function measure() {
+    drawQuoteOutline();
     width = stage.clientWidth;
     height = stage.clientHeight;
-    [call, documentWindow, website].forEach(element => sizes.set(element, { width: element.offsetWidth, height: element.offsetHeight }));
+    [call, documentWindow, website, published].forEach(element => sizes.set(element, { width: element.offsetWidth, height: element.offsetHeight }));
     section.querySelector('.journey-connector').setAttribute('viewBox', `0 0 ${width} ${height}`);
     if (scrollMode) schedule();
     else render(current);
@@ -247,7 +280,7 @@ if (section) {
     next.setAttribute('aria-label', lang === 'ru' ? 'Следующий этап' : 'Next stage');
     active = -1;
     measure();
-    selectCopy(current < .22 ? 0 : current < .46 ? 1 : current < .76 ? 2 : 3);
+    selectCopy(current < briefStepStart ? 0 : current < .46 ? 1 : current < .76 ? 2 : 3);
   }
 
   window.addEventListener('scroll', schedule, { passive: true });
@@ -260,7 +293,9 @@ if (section) {
   mobile.addEventListener('change', configure);
   reduced.addEventListener('change', configure);
   root.addEventListener('popovweb:language', translate);
-  new ResizeObserver(measure).observe(stage);
+  const layoutObserver = new ResizeObserver(measure);
+  layoutObserver.observe(stage);
+  layoutObserver.observe(callQuote);
   new IntersectionObserver(([entry]) => section.classList.toggle('is-in-view', entry.isIntersecting)).observe(pin);
   translate();
   configure();

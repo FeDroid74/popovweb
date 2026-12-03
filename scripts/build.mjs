@@ -29,6 +29,7 @@ const candidates = [
   'assets/fedor-hero-selected.png', 'assets/fedor-hero-grid.png',
   'assets/fedor-hero-selected-v3.webp', 'assets/fedor-hero-grid-v3.webp',
   'assets/fedor-about-macbook.jpg', 'assets/fedor-call-avatar.png', 'assets/velora-desktop.jpg', 'assets/velora-phone.jpg',
+  'assets/journey-kitchen.webp',
   'assets/Manrope-OFL.txt', 'assets/Barlow-Condensed-OFL.txt',
   ...Array.from({ length: 7 }, (_, i) => `assets/font-${i}.ttf`),
   ...(await readdir(resolve(root, 'assets/stack'))).filter(name => /\.(svg|png|txt)$/.test(name)).map(name => `assets/stack/${name}`),
