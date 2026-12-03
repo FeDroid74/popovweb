@@ -77,7 +77,8 @@
 .format-bottom .next-button { font-size: 13px; min-height: 48px; padding-inline: 20px; gap: 16px; }
 .pricing-context { display: grid; grid-template-columns: .95fr 1.2fr; gap: clamp(36px,5vw,80px); font-size: 12px; line-height: 1.75; color: var(--muted); margin-top: 25px; }
 .pricing-context strong { color: var(--text); display: block; font-size: 13px; font-weight: 500; margin-bottom: 5px; }
-@media (min-width: 801px) { .pricing-context>p:first-child { margin-top: -16px; } }
+@media (min-width: 801px) { .pricing-context>p:first-child:not(:only-child) { margin-top: -16px; } }
+.pricing-context>p:only-child { grid-column: 1 / -1; }
 .next-button { min-height: 54px; padding: 15px 23px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 24px; font-size: 15px; font-weight: 500; transition: background-color .2s, color .2s, border-color .2s; white-space: nowrap; }
 .next-button svg { width: 18px; height: 18px; transition: transform .2s; }
 .next-button:hover svg { transform: translate(2px,-2px); }
